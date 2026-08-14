@@ -1,0 +1,95 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\sakdas45\\source\\repos\\AiscUpgradeAnalyzer\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{73806429-8757-4EA7-BE31-46ECB65FD3B0}|AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer.csproj|c:\\users\\sakdas45\\source\\repos\\aiscupgradeanalyzer\\aiscupgradeanalyzer\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{73806429-8757-4EA7-BE31-46ECB65FD3B0}|AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer.csproj|solutionrelative:aiscupgradeanalyzer\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{73806429-8757-4EA7-BE31-46ECB65FD3B0}|AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer.csproj|c:\\users\\sakdas45\\source\\repos\\aiscupgradeanalyzer\\aiscupgradeanalyzer\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{73806429-8757-4EA7-BE31-46ECB65FD3B0}|AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer.csproj|solutionrelative:aiscupgradeanalyzer\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{73806429-8757-4EA7-BE31-46ECB65FD3B0}|AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer.csproj|c:\\users\\sakdas45\\source\\repos\\aiscupgradeanalyzer\\aiscupgradeanalyzer\\models\\approvalresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{73806429-8757-4EA7-BE31-46ECB65FD3B0}|AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer.csproj|solutionrelative:aiscupgradeanalyzer\\models\\approvalresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{73806429-8757-4EA7-BE31-46ECB65FD3B0}|AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer.csproj|c:\\users\\sakdas45\\source\\repos\\aiscupgradeanalyzer\\aiscupgradeanalyzer\\services\\approvaldecisionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{73806429-8757-4EA7-BE31-46ECB65FD3B0}|AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer.csproj|solutionrelative:aiscupgradeanalyzer\\services\\approvaldecisionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\sakdas45\\source\\repos\\AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer\\Form1.cs",
+              "RelativeDocumentMoniker": "AiscUpgradeAnalyzer\\Form1.cs",
+              "ToolTip": "C:\\Users\\sakdas45\\source\\repos\\AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer\\Form1.cs",
+              "RelativeToolTip": "AiscUpgradeAnalyzer\\Form1.cs",
+              "ViewState": "AgIAABUBAAAAAAAAAADwvyQBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T08:47:53.812Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\sakdas45\\source\\repos\\AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer\\Form1.cs",
+              "RelativeDocumentMoniker": "AiscUpgradeAnalyzer\\Form1.cs",
+              "ToolTip": "C:\\Users\\sakdas45\\source\\repos\\AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer\\Form1.cs [Design]",
+              "RelativeToolTip": "AiscUpgradeAnalyzer\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T08:47:49.627Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ApprovalDecisionService.cs",
+              "DocumentMoniker": "C:\\Users\\sakdas45\\source\\repos\\AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer\\Services\\ApprovalDecisionService.cs",
+              "RelativeDocumentMoniker": "AiscUpgradeAnalyzer\\Services\\ApprovalDecisionService.cs",
+              "ToolTip": "C:\\Users\\sakdas45\\source\\repos\\AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer\\Services\\ApprovalDecisionService.cs",
+              "RelativeToolTip": "AiscUpgradeAnalyzer\\Services\\ApprovalDecisionService.cs",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAQwNoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T08:45:50.955Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ApprovalResult.cs",
+              "DocumentMoniker": "C:\\Users\\sakdas45\\source\\repos\\AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer\\Models\\ApprovalResult.cs",
+              "RelativeDocumentMoniker": "AiscUpgradeAnalyzer\\Models\\ApprovalResult.cs",
+              "ToolTip": "C:\\Users\\sakdas45\\source\\repos\\AiscUpgradeAnalyzer\\AiscUpgradeAnalyzer\\Models\\ApprovalResult.cs",
+              "RelativeToolTip": "AiscUpgradeAnalyzer\\Models\\ApprovalResult.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAzwCUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-14T08:45:20.361Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

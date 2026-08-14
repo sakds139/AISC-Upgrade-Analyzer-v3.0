@@ -1,0 +1,16 @@
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.Form1.resources
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.csproj.GenerateResource.cache
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.AssemblyInfoInputs.cache
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.AssemblyInfo.cs
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.csproj.CoreCompileInputs.cache
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\bin\Debug\net9.0-windows\AiscEvidenceCollector.exe
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\bin\Debug\net9.0-windows\AiscEvidenceCollector.deps.json
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\bin\Debug\net9.0-windows\AiscEvidenceCollector.runtimeconfig.json
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\bin\Debug\net9.0-windows\AiscEvidenceCollector.dll
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\bin\Debug\net9.0-windows\AiscEvidenceCollector.pdb
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.dll
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\refint\AiscEvidenceCollector.dll
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.pdb
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.genruntimeconfig.cache
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\ref\AiscEvidenceCollector.dll
