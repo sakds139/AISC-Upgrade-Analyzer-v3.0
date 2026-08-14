@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AiscEvidenceCollector")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d65d77a03ab1520dfa757402a7999a428c1c9d9f")]
 [assembly: System.Reflection.AssemblyProductAttribute("AiscEvidenceCollector")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AiscEvidenceCollector")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -10,6 +10,8 @@
         private Label lblProcess;
 
         private Button btnCollectEvidence;
+        private Button btnStartCapture;
+        private Button btnStopCapture;
 
         private RichTextBox txtResult;
 
@@ -31,6 +33,8 @@
             lblProcess = new Label();
 
             btnCollectEvidence = new Button();
+            btnStartCapture = new Button();
+            btnStopCapture = new Button();
 
             txtResult = new RichTextBox();
 
@@ -49,7 +53,7 @@
             lblRam.AutoSize = true;
             lblRam.Location = new Point(20, 50);
             lblRam.Name = "lblRam";
-            lblRam.Size = new Size(55, 15);
+            lblRam.Size = new Size(80, 15);
             lblRam.Text = "RAM : -";
 
             // lblCpu
@@ -57,7 +61,7 @@
             lblCpu.AutoSize = true;
             lblCpu.Location = new Point(20, 80);
             lblCpu.Name = "lblCpu";
-            lblCpu.Size = new Size(52, 15);
+            lblCpu.Size = new Size(80, 15);
             lblCpu.Text = "CPU : -";
 
             // lblProcess
@@ -65,7 +69,7 @@
             lblProcess.AutoSize = true;
             lblProcess.Location = new Point(20, 110);
             lblProcess.Name = "lblProcess";
-            lblProcess.Size = new Size(90, 15);
+            lblProcess.Size = new Size(120, 15);
             lblProcess.Text = "Top Process : -";
 
             // btnCollectEvidence
@@ -88,6 +92,46 @@
             btnCollectEvidence.Click +=
                 btnCollectEvidence_Click;
 
+            // btnStartCapture
+
+            btnStartCapture.Location =
+                new Point(220, 150);
+
+            btnStartCapture.Name =
+                "btnStartCapture";
+
+            btnStartCapture.Size =
+                new Size(180, 40);
+
+            btnStartCapture.Text =
+                "Start Capture";
+
+            btnStartCapture.UseVisualStyleBackColor =
+                true;
+
+            btnStartCapture.Click +=
+                btnStartCapture_Click;
+
+            // btnStopCapture
+
+            btnStopCapture.Location =
+                new Point(420, 150);
+
+            btnStopCapture.Name =
+                "btnStopCapture";
+
+            btnStopCapture.Size =
+                new Size(180, 40);
+
+            btnStopCapture.Text =
+                "Stop Capture";
+
+            btnStopCapture.UseVisualStyleBackColor =
+                true;
+
+            btnStopCapture.Click +=
+                btnStopCapture_Click;
+
             // txtResult
 
             txtResult.Location =
@@ -97,12 +141,16 @@
                 "txtResult";
 
             txtResult.Size =
-                new Size(740, 260);
+                new Size(900, 320);
 
-            txtResult.ReadOnly =
-                true;
+            txtResult.ReadOnly = true;
 
-            // Form1
+            txtResult.Font =
+                new Font(
+                    "Consolas",
+                    10F);
+
+            // Form
 
             AutoScaleDimensions =
                 new SizeF(7F, 15F);
@@ -111,7 +159,7 @@
                 AutoScaleMode.Font;
 
             ClientSize =
-                new Size(800, 500);
+                new Size(950, 570);
 
             Controls.Add(lblMachine);
             Controls.Add(lblRam);
@@ -119,16 +167,18 @@
             Controls.Add(lblProcess);
 
             Controls.Add(btnCollectEvidence);
+            Controls.Add(btnStartCapture);
+            Controls.Add(btnStopCapture);
 
             Controls.Add(txtResult);
 
             Name = "Form1";
 
-            Text =
-                "AISC Evidence Collector v3.0";
-
             StartPosition =
                 FormStartPosition.CenterScreen;
+
+            Text =
+                "AISC Evidence Collector v3.0";
 
             ResumeLayout(false);
 

@@ -14,3 +14,4 @@ C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\D
 C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.pdb
 C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.genruntimeconfig.cache
 C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\ref\AiscEvidenceCollector.dll
+C:\Users\sakdas45\source\repos\AiscEvidenceCollector\AiscEvidenceCollector\obj\Debug\net9.0-windows\AiscEvidenceCollector.sourcelink.json
