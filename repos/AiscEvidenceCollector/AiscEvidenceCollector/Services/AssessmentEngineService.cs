@@ -5,10 +5,21 @@ namespace AiscEvidenceCollector.Services;
 public class AssessmentEngineService
 {
     public AssessmentResult Analyze(
-        CaptureSessionService session)
+        CaptureSessionService session,
+        string workloadType)
     {
         var result =
             new AssessmentResult();
+
+        result.WorkloadType =
+            workloadType;
+
+        var workloadAnalyzer =
+            new WorkloadAnalyzerService();
+
+        result.WorkloadWeight =
+            workloadAnalyzer.GetWeight(
+                workloadType);
 
         result.PeakRamPercent =
             session.GetPeakMemory();
@@ -19,86 +30,67 @@ public class AssessmentEngineService
         result.LowestAvailableRamGB =
             session.GetLowestAvailableRam();
 
-        int confidence = 0;
-
-        // ----------------------
-        // RAM Usage Analysis
-        // ----------------------
+        int score = 0;
 
         if (result.PeakRamPercent >= 70)
         {
+            score += 20;
+
             result.Findings.Add(
                 "RAM utilization exceeded 70%.");
-
-            confidence += 20;
         }
 
         if (result.PeakRamPercent >= 85)
         {
+            score += 40;
+
             result.Findings.Add(
                 "Peak RAM usage exceeded 85%.");
-
-            confidence += 40;
         }
-
-        if (result.PeakRamPercent >= 95)
-        {
-            result.Findings.Add(
-                "Peak RAM usage exceeded 95%.");
-
-            confidence += 20;
-        }
-
-        // ----------------------
-        // Available RAM Analysis
-        // ----------------------
 
         if (result.LowestAvailableRamGB <= 4)
         {
+            score += 20;
+
             result.Findings.Add(
                 "Available RAM dropped below 4 GB.");
-
-            confidence += 20;
         }
 
         if (result.LowestAvailableRamGB <= 2)
         {
+            score += 40;
+
             result.Findings.Add(
                 "Available RAM dropped below 2 GB.");
-
-            confidence += 40;
         }
-
-        // ----------------------
-        // Sample Count Analysis
-        // ----------------------
 
         if (session.GetSampleCount() >= 3)
         {
+            score += 10;
+
             result.Findings.Add(
                 "Evidence collected from multiple samples.");
-
-            confidence += 10;
         }
 
         if (session.GetSampleCount() >= 10)
         {
+            score += 10;
+
             result.Findings.Add(
                 "Long running capture session detected.");
-
-            confidence += 10;
         }
 
-        result.Confidence =
+        score += result.WorkloadWeight;
+
+        result.MemoryPressureScore =
             Math.Min(
-                confidence,
+                score,
                 100);
 
-        // ----------------------
-        // Decision Logic
-        // ----------------------
+        result.Confidence =
+            result.MemoryPressureScore;
 
-        if (result.Confidence >= 80)
+        if (result.MemoryPressureScore >= 80)
         {
             result.Status =
                 "CRITICAL";
@@ -109,7 +101,7 @@ public class AssessmentEngineService
             result.Recommendation =
                 "Upgrade RAM recommended.";
         }
-        else if (result.Confidence >= 50)
+        else if (result.MemoryPressureScore >= 50)
         {
             result.Status =
                 "WARNING";
@@ -133,12 +125,18 @@ public class AssessmentEngineService
         }
 
         result.Summary =
+            $"Workload Type : {result.WorkloadType}\r\n" +
+            $"Workload Weight : {result.WorkloadWeight}\r\n\r\n" +
+
             $"Peak RAM Usage : {result.PeakRamPercent}%\r\n" +
             $"Average RAM Usage : {result.AverageRamPercent}%\r\n" +
-            $"Lowest Available RAM : {result.LowestAvailableRamGB} GB\r\n" +
+            $"Lowest Available RAM : {result.LowestAvailableRamGB} GB\r\n\r\n" +
+
+            $"Memory Pressure Score : {result.MemoryPressureScore}\r\n" +
             $"Confidence : {result.Confidence}%\r\n\r\n" +
 
             "Findings\r\n" +
+
             string.Join(
                 "\r\n",
                 result.Findings) +

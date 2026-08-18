@@ -1,11 +1,53 @@
+using AiscEvidenceCollector.Models;
 using AiscEvidenceCollector.Services;
 
 namespace AiscEvidenceCollector;
 
 public partial class Form1 : Form
 {
+    private void btnGenerateReport_Click(
+        object sender,
+        EventArgs e)
+    {
+        var device =
+            new DeviceIdentityService()
+                .Collect();
+
+        var workloadAnalyzer =
+            new WorkloadAnalyzerService();
+
+        var processAnalyzer =
+            new ProcessAnalyzerService();
+
+        var workload =
+            workloadAnalyzer.Analyze(
+                processAnalyzer
+                    .GetTop10Processes()
+                    .Select(
+                        x => x.ProcessName));
+
+        var assessmentService =
+            new AssessmentEngineService();
+
+        var assessment =
+            assessmentService.Analyze(
+                _captureService,
+                workload);
+
+        txtResult.Text =
+            ThaiReportGeneratorService.Generate(
+                device,
+                assessment,
+                _captureService,
+                _performanceSessionService);
+    }
     private readonly CaptureSessionService
         _captureService = new();
+
+    private readonly PerformanceSessionService
+        _performanceSessionService = new();
+    private readonly ProcessTrackingService
+        _processTrackingService = new();
 
     private System.Windows.Forms.Timer?
         _captureTimer;
@@ -77,6 +119,9 @@ public partial class Form1 : Form
     {
         _captureService.Clear();
 
+        _performanceSessionService.Clear();
+        _processTrackingService.Clear(); 
+
         _captureTimer?.Start();
 
         txtResult.Text =
@@ -84,7 +129,13 @@ public partial class Form1 : Form
             Environment.NewLine +
             Environment.NewLine +
 
-            $"Start Time : {DateTime.Now}";
+            $"Start Time : {DateTime.Now}" +
+            Environment.NewLine +
+
+            "Collecting Evidence..." +
+            Environment.NewLine +
+
+            "Task Manager + Performance Monitor";
 
         MessageBox.Show(
             "Capture Started");
@@ -99,9 +150,23 @@ public partial class Form1 : Form
         var assessmentService =
             new AssessmentEngineService();
 
+        var workloadAnalyzer =
+    new WorkloadAnalyzerService();
+
+        var processAnalyzer =
+            new ProcessAnalyzerService();
+
+        var workload =
+            workloadAnalyzer.Analyze(
+                processAnalyzer
+                    .GetTop10Processes()
+                    .Select(
+                        x => x.ProcessName));
+
         var assessment =
             assessmentService.Analyze(
-                _captureService);
+                _captureService,
+                workload);
 
         txtResult.Text +=
             Environment.NewLine +
@@ -129,6 +194,23 @@ public partial class Form1 : Form
             Environment.NewLine +
             Environment.NewLine +
 
+            "=== PERFORMANCE SUMMARY ===" +
+            Environment.NewLine +
+
+            $"Peak Committed Bytes : {_performanceSessionService.GetPeakCommitted()} %" +
+            Environment.NewLine +
+
+            $"Average Committed Bytes : {_performanceSessionService.GetAverageCommitted()} %" +
+            Environment.NewLine +
+
+            $"Lowest Available MB : {_performanceSessionService.GetLowestAvailableMB()}" +
+            Environment.NewLine +
+
+            $"Peak Cache Faults : {_performanceSessionService.GetPeakCacheFault()}" +
+
+            Environment.NewLine +
+            Environment.NewLine +
+
             "===================================" +
             Environment.NewLine +
 
@@ -152,11 +234,54 @@ public partial class Form1 : Form
         var evidenceService =
             new EvidenceCollectorService();
 
+        var performanceService =
+            new PerformanceMonitorService();
+
+        var processAnalyzer =
+            new ProcessAnalyzerService();
+
+        var workloadAnalyzer =
+            new WorkloadAnalyzerService();
+
         var evidence =
             evidenceService.Collect();
 
+        var perf =
+            performanceService.Collect();
+
+        var topProcesses =
+            processAnalyzer.GetTop10Processes();
+        _processTrackingService.Update(
+    topProcesses);
+
+        var peakProcesses =
+            _processTrackingService
+                .GetPeakProcesses(
+                    topProcesses);
+
+        var workload =
+            workloadAnalyzer.Analyze(
+                topProcesses.Select(
+                    x => x.ProcessName));
+
         _captureService.AddSample(
             evidence);
+
+        _performanceSessionService.Add(
+            new PerformanceSessionSnapshot
+            {
+                CaptureTime =
+                    perf.CaptureTime,
+
+                CommittedBytesPercent =
+                    perf.CommittedBytesPercent,
+
+                AvailableMBytes =
+                    perf.AvailableMBytes,
+
+                CacheFaultsPerSec =
+                    perf.CacheFaultsPerSec
+            });
 
         txtResult.Text =
             "=== CAPTURE SESSION ===" +
@@ -173,6 +298,21 @@ public partial class Form1 : Form
             Environment.NewLine +
 
             $"Lowest Available RAM : {_captureService.GetLowestAvailableRam()} GB" +
+
+            Environment.NewLine +
+            Environment.NewLine +
+
+            "=== PERFORMANCE MONITOR ===" +
+            Environment.NewLine +
+
+            $"Committed Bytes : {perf.CommittedBytesPercent} %" +
+            Environment.NewLine +
+
+            $"Available MBytes : {perf.AvailableMBytes}" +
+            Environment.NewLine +
+
+            $"Cache Faults/sec : {perf.CacheFaultsPerSec}" +
+
             Environment.NewLine +
             Environment.NewLine +
 
@@ -185,6 +325,38 @@ public partial class Form1 : Form
             $"Top Process : {evidence.TopProcess}" +
             Environment.NewLine +
 
-            $"Process Memory : {evidence.TopProcessMemoryGB} GB";
+            $"Process Memory : {evidence.TopProcessMemoryGB} GB" +
+
+            Environment.NewLine +
+            Environment.NewLine +
+
+            "=== WORKLOAD ANALYSIS ===" +
+            Environment.NewLine +
+
+            $"Detected Workload : {workload}";
+
+        txtResult.Text +=
+            Environment.NewLine +
+            Environment.NewLine +
+
+            "=== TOP MEMORY CONSUMERS ===" +
+            Environment.NewLine;
+
+        foreach (var process
+    in peakProcesses)
+        {
+            txtResult.Text +=
+                $"{process.ProcessName}" +
+                Environment.NewLine +
+
+                $"   Current : " +
+                $"{process.CurrentMemoryGB} GB" +
+                Environment.NewLine +
+
+                $"   Peak    : " +
+                $"{process.PeakMemoryGB} GB" +
+                Environment.NewLine +
+                Environment.NewLine;
+        }
     }
 }
